@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width,
+               initial-scale=1.0,
+               minimum-scale=1.0,
+               maximum-scale=1.0,
+               user-scalable=no">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="format-detection" content="telephone=no">
+
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="152x152" href="assets/icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="120x120" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Loft Station">
+
+<meta name="apple-mobile-web-app-capable"
+      content="yes">
+
+<meta name="apple-mobile-web-app-status-bar-style"
+      content="black">
+
+<title>Maison</title>
+
+<link rel="stylesheet" href="css/app.css?v=20260905-2">
+<link rel="stylesheet" href="frontend/modules/home/home.css?v=20260905-6">
+<link rel="stylesheet" href="frontend/modules/weather/weather.css?v=20261025-1">
+<link rel="stylesheet" href="frontend/modules/photos/photos.css">
+<link rel="stylesheet" href="frontend/modules/calendar/calendar.css">
+<link rel="stylesheet" href="frontend/modules/chat/chat.css?v=20260905-4">
+<link rel="stylesheet" href="frontend/modules/camera/camera.css?v=20260905-5">
+<link rel="stylesheet" href="frontend/modules/music/music.css?v=3">
+
+</head>
+
+<body>
+
+<div id="app">
+
+    <header id="header">
+
+        <div id="logo">
+            🏠 Maison
+        </div>
+
+        <div id="clock">
+            --:--
+        </div>
+
+    </header>
+
+    <main id="content">
+
+    </main>
+
+    <nav id="navbar">
+
+        <button data-view="home">Accueil</button>
+
+        <button data-view="weather">Météo</button>
+
+        <button data-view="photos">Photos</button>
+
+        <button data-view="music">Musique</button>
+
+        <button data-view="calendar">Agenda</button>
+
+        <button data-view="chat">Chat IA</button>
+
+        <button data-view="camera">Caméra</button>
+
+    </nav>
+
+</div>
+
+<script src="frontend/core/utils.js"></script>
+<script src="frontend/core/api.js?v=20260905-2"></script>
+<script src="frontend/core/router.js?v=20260905-3"></script>
+<script src="frontend/modules/music/player.js?v=3"></script>
+<script src="frontend/modules/music/music.js?v=1"></script>
+<script src="frontend/modules/home/home.js?v=20260905-5"></script>
+<script src="frontend/modules/weather/weather.js?v=20261025-1"></script>
+<script src="frontend/modules/photos/photos.js"></script>
+<script src="frontend/modules/calendar/calendar.js"></script>
+<script src="frontend/modules/chat/chat.js?v=20260905-4"></script>
+<script src="frontend/modules/camera/camera.js?v=20260905-6"></script>
+<script src="frontend/core/app.js"></script>
+
+</body>
+
+</html>

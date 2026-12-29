@@ -1,0 +1,249 @@
+.home-page {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.home-weather-summary {
+    border-bottom: 1px solid #3b4c59;
+    padding-bottom: 14px;
+}
+
+.home-weather-main {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+    min-height: 70px;
+}
+
+.home-weather-icon {
+    width: 58px;
+    height: 58px;
+    margin-right: 12px;
+}
+
+.home-weather-temperatures {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-align: baseline;
+    -webkit-align-items: baseline;
+    align-items: baseline;
+}
+
+.home-weather-temperature {
+    font-size: 48px;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.current-temperature-value {
+    color: #ffffff;
+}
+
+.home-temperature-min {
+    color: #55aef0;
+}
+
+.home-temperature-max {
+    color: #f07070;
+}
+
+.home-weather-description {
+    margin-left: 15px;
+    color: #d1dbe2;
+    font-size: 19px;
+}
+
+.home-weather-details {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-pack: end;
+    -webkit-justify-content: flex-end;
+    justify-content: flex-end;
+    margin-left: auto;
+    max-width: 390px;
+    color: #a9d6ed;
+    font-size: 15px;
+}
+
+.home-weather-details span {
+    margin-left: 18px;
+    text-align: center;
+}
+
+.home-lower-grid {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-align: stretch;
+    -webkit-align-items: stretch;
+    align-items: stretch;
+    margin-top: 16px;
+    -webkit-box-flex: 1;
+    -webkit-flex: 1;
+    flex: 1;
+    min-height: 0;
+}
+
+.home-panel {
+    box-sizing: border-box;
+    width: 50%;
+    min-height: 280px;
+    padding: 12px;
+    border: 1px solid #333333;
+    background: #191919;
+    height: 100%;
+}
+
+.home-agenda-panel {
+    margin-right: 8px;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+}
+
+.home-photo-panel {
+    margin-left: 8px;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+}
+
+.home-panel h2 {
+    margin: 0 0 10px 0;
+    color: #aebdca;
+    font-size: 17px;
+    text-transform: uppercase;
+}
+
+.home-agenda-event {
+    margin-bottom: 9px;
+    padding: 7px 9px;
+    border-left: 4px solid #4299e1;
+    background: #252525;
+}
+
+.home-agenda {
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.home-agenda-day {
+    margin-bottom: 14px;
+}
+
+.home-agenda-day h3 {
+    margin: 0 0 7px 0;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #3d5361;
+    color: #90cdf4;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+}
+
+.home-agenda-no-event {
+    padding: 8px 4px;
+    color: #7f8c96;
+    font-size: 13px;
+}
+
+.home-agenda-time {
+    color: #90cdf4;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.home-agenda-summary {
+    margin-top: 3px;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.home-agenda-location {
+    margin-top: 3px;
+    color: #a0aec0;
+    font-size: 13px;
+}
+
+.home-photo {
+    -webkit-box-flex: 1;
+    -webkit-flex: 1;
+    flex: 1;
+    min-height: 0;
+    height: auto;
+    text-align: center;
+    overflow: hidden;
+    background: #101010;
+}
+
+.home-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.home-page {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    min-height: 100%;
+    box-sizing: border-box;
+}
+
+#content.home-player-active .home-page {
+    padding-bottom: 76px;
+}
+
+.home-empty {
+    padding: 25px 5px;
+    color: #7f8c96;
+    text-align: center;
+    font-size: 15px;
+}
+
+@media only screen and (max-width: 700px) {
+    .home-weather-main {
+        -webkit-flex-wrap: wrap;
+        flex-wrap: wrap;
+    }
+
+    .home-weather-temperatures {
+        width: 100%;
+        margin-top: 8px;
+        margin-left: 70px;
+    }
+
+    .home-lower-grid {
+        display: block;
+    }
+
+    .home-panel {
+        width: 100%;
+        height: auto;
+    }
+
+    .home-photo {
+        min-height: 225px;
+    }
+
+    .home-agenda-panel,
+    .home-photo-panel {
+        margin-right: 0;
+        margin-left: 0;
+        margin-bottom: 12px;
+    }
+}

@@ -1,0 +1,28 @@
+<div class="camera-page">
+    <div class="camera-header">
+        <h1>Caméra</h1>
+        <span id="camera-status">Chargement...</span>
+        <button id="camera-direct-button" type="button">Direct</button>
+    </div>
+    <div class="camera-layout">
+        <aside class="camera-sidebar">
+            <h2>Archives</h2>
+            <div class="camera-filters">
+                <label><input id="camera-filter-8" type="checkbox"> &gt;8 Mo</label>
+                <label><input id="camera-filter-16" type="checkbox"> &gt;16Mo</label>
+            </div>
+            <div id="camera-archive-list">Chargement...</div>
+        </aside>
+        <main class="camera-main">
+            <div class="camera-main-header">
+                <div id="camera-player-title" class="camera-live-title">Direct</div>
+            </div>
+            <img id="camera-live" class="camera-live is-hidden" alt="Flux caméra en direct">
+            <div id="camera-loading" class="camera-loading is-hidden">Chargement de la vidéo<span></span><span></span><span></span></div>
+            <div id="camera-video-error" class="camera-video-error is-hidden">Cette vidéo ne peut pas être lue par l’iPad.</div>
+            <div id="camera-archive-player" class="camera-archive-player is-hidden">
+                <video id="camera-video" class="camera-video" controls preload="metadata"></video>
+            </div>
+        </main>
+    </div>
+</div>

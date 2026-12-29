@@ -1,0 +1,9 @@
+backend/config/secrets.php
+backend/config/secret.php
+.venv/
+__pycache__/
+*.db
+*.log
+.venv/
+config - Save*/
+backend/config/

@@ -1,0 +1,38 @@
+<div class="calendar-page">
+    <div class="calendar-header">
+        <div class="calendar-title-section">
+            <h1>Agenda</h1>
+            <div id="calendar-week-range" class="calendar-week-range">Du ... au ...</div>
+        </div>
+        
+        <div class="calendar-navigation">
+            <button id="calendar-prev-week" class="calendar-nav-btn" type="button">‹ Précédent</button>
+            <button id="calendar-today" class="calendar-nav-btn" type="button">Aujourd'hui</button>
+            <button id="calendar-next-week" class="calendar-nav-btn" type="button">Suivant ›</button>
+        </div>
+    </div>
+
+    <div class="calendar-container">
+        <!-- Barre latérale pour les filtres d'agendas -->
+        <div class="calendar-sidebar">
+            <h2>Agendas</h2>
+            <div id="calendar-filter-list" class="calendar-filter-list">
+                <!-- Rempli dynamiquement -->
+                <div class="loading-small">Chargement...</div>
+            </div>
+        </div>
+
+        <!-- Grille de la semaine -->
+        <div id="calendar-week-grid" class="calendar-week-grid">
+            <div class="loading-grid">Chargement de la semaine...</div>
+        </div>
+    </div>
+
+    <div id="calendar-event-modal" class="calendar-event-modal" aria-hidden="true">
+        <div class="calendar-event-modal-backdrop"></div>
+        <div class="calendar-event-dialog" role="dialog" aria-modal="true" aria-labelledby="calendar-event-modal-title">
+            <button id="calendar-event-modal-close" class="calendar-event-modal-close" type="button" aria-label="Fermer">×</button>
+            <div id="calendar-event-modal-content"></div>
+        </div>
+    </div>
+</div>

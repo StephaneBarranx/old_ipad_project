@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Loft Music - test de lecture</title>
+<style>
+    * { -webkit-box-sizing: border-box; box-sizing: border-box; }
+    body { margin: 0; background: #121212; color: #fff; font-family: Helvetica, Arial, sans-serif; font-size: 16px; }
+    header { padding: 14px 16px; background: #1e1e1e; }
+    h1 { margin: 0; font-size: 20px; }
+    .hint { margin: 6px 0 0; color: #a7a7a7; font-size: 13px; }
+    .layout { display: -webkit-box; display: -webkit-flex; display: flex; height: 600px; }
+    .list { -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; overflow-y: scroll; -webkit-overflow-scrolling: touch; }
+    .side { width: 380px; padding: 12px; overflow-y: scroll; -webkit-overflow-scrolling: touch; background: #181818; }
+    .track { padding: 12px 16px; border-bottom: 1px solid #262626; }
+    .track.active { color: #1ed760; }
+    .track.disabled { color: #555; }
+    .track small { display: block; color: #a7a7a7; font-size: 12px; margin-top: 3px; }
+    .track.active small { color: #1db954; }
+    .more { display: block; width: 100%; padding: 16px; background: #282828; color: #fff; border: 0; font-size: 16px; }
+    .player { padding: 12px 16px; background: #181818; border-top: 1px solid #282828; }
+    .now { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .controls { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-box-align: center; -webkit-align-items: center; align-items: center; margin-top: 8px; }
+    .controls button { min-width: 64px; height: 44px; margin-right: 10px; border: 0; border-radius: 22px; background: #fff; color: #000; font-size: 15px; font-weight: bold; }
+    .controls input { -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; margin: 0 10px; }
+    .time { width: 110px; text-align: right; color: #a7a7a7; font-size: 13px; }
+    .log { font-family: Menlo, Courier, monospace; font-size: 11px; color: #b3b3b3; white-space: pre-wrap; }
+    .log .err { color: #f15e6c; }
+    .status { margin-bottom: 10px; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Loft Music &middot; test de lecture</h1>
+    <p class="hint">Touchez un titre. Puis testez : barre de progression, Suivant, encha&icirc;nement automatique (placez-vous &agrave; la fin), verrouillage de l'&eacute;cran.</p>
+</header>
+
+<div class="layout">
+    <div class="list" id="list"></div>
+    <div class="side">
+        <div class="status" id="status">Chargement...</div>
+        <div class="log" id="log"></div>
+    </div>
+</div>
+
+<div class="player">
+    <div class="now" id="now">Aucun titre</div>
+    <div class="controls">
+        <button id="play">Lecture</button>
+        <button id="next">Suivant</button>
+        <input type="range" id="seek" min="0" max="1000" value="0">
+        <span class="time" id="time">0:00 / 0:00</span>
+    </div>
+</div>
+
+<audio id="audio" preload="none"></audio>
+
+<script>
+(function () {
+    "use strict";
+
+    var API = "../../backend/api/";
+    var PAGE = 50;
+
+    var audio = document.getElementById("audio");
+    var listEl = document.getElementById("list");
+    var logEl = document.getElementById("log");
+    var statusEl = document.getElementById("status");
+    var nowEl = document.getElementById("now");
+    var playBtn = document.getElementById("play");
+    var seekEl = document.getElementById("seek");
+    var timeEl = document.getElementById("time");
+
+    var tracks = [];
+    var total = 0;
+    var current = -1;
+    var seeking = false;
+
+    function escapeHtml(text) {
+        return String(text)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+    }
+
+    function log(message, isError) {
+        var d = new Date();
+        var stamp = ("0" + d.getMinutes()).slice(-2) + ":" + ("0" + d.getSeconds()).slice(-2);
+        var line = document.createElement("div");
+        if (isError) {
+            line.className = "err";
+        }
+        line.appendChild(document.createTextNode(stamp + "  " + message));
+        logEl.insertBefore(line, logEl.firstChild);
+    }
+
+    function formatTime(seconds) {
+        if (!seconds || !isFinite(seconds)) {
+            return "0:00";
+        }
+        var s = Math.floor(seconds);
+        return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2);
+    }
+
+    function getJson(url, callback) {
+        var xhr = new XMLHttpRequest();
+        xhr.open("GET", url, true);
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState !== 4) {
+                return;
+            }
+            var response = null;
+            try {
+                response = JSON.parse(xhr.responseText);
+            } catch (e) {
+                response = { success: false, error: { code: "HTTP_" + xhr.status, message: "Réponse illisible" } };
+            }
+            callback(response);
+        };
+        xhr.send(null);
+    }
+
+    function renderList() {
+        var html = "";
+        var i;
+        for (i = 0; i < tracks.length; i++) {
+            var t = tracks[i];
+            var cls = "track" + (i === current ? " active" : "") + (t.playable ? "" : " disabled");
+            html += '<div class="' + cls + '" data-index="' + i + '">' +
+                escapeHtml(t.name) +
+                "<small>" + escapeHtml(t.folder) + " &middot; " + escapeHtml(t.extension) + "</small></div>";
+        }
+        if (tracks.length < total) {
+            html += '<button class="more" id="more">Afficher plus (' + tracks.length + " / " + total + ")</button>";
+        }
+        listEl.innerHTML = html;
+    }
+
+    function loadTracks() {
+        getJson(API + "music-test-tracks.php?offset=" + tracks.length + "&limit=" + PAGE, function (response) {
+            if (!response.success) {
+                statusEl.innerHTML = "Erreur : " + escapeHtml(response.error.code) + " - " + escapeHtml(response.error.message);
+                return;
+            }
+            var data = response.data;
+            total = data.total;
+            tracks = tracks.concat(data.items);
+            statusEl.innerHTML = total + " fichiers dans la biblioth&egrave;que" + (data.scanning ? " (scan en cours, rechargez dans un instant)" : "");
+            renderList();
+        });
+    }
+
+    function playIndex(index) {
+        if (index < 0 || index >= tracks.length) {
+            log("Fin de la liste");
+            return;
+        }
+        var t = tracks[index];
+        if (!t.playable) {
+            log("Non lisible, titre suivant : " + t.name, true);
+            playIndex(index + 1);
+            return;
+        }
+        current = index;
+        // Une seule balise audio pour toute la file : iOS ne la "déverrouille" qu'au premier tap.
+        audio.src = API + "music-stream.php?id=" + t.id;
+        audio.load();
+        audio.play();
+        nowEl.innerHTML = escapeHtml(t.name);
+        log("Lecture : " + t.name);
+        renderList();
+    }
+
+    listEl.addEventListener("click", function (event) {
+        var target = event.target;
+        if (target.id === "more") {
+            loadTracks();
+            return;
+        }
+        while (target && target !== listEl && !target.getAttribute("data-index")) {
+            target = target.parentNode;
+        }
+        if (target && target !== listEl) {
+            playIndex(parseInt(target.getAttribute("data-index"), 10));
+        }
+    }, false);
+
+    playBtn.addEventListener("click", function () {
+        if (current < 0) {
+            playIndex(0);
+        } else if (audio.paused) {
+            audio.play();
+        } else {
+            audio.pause();
+        }
+    }, false);
+
+    document.getElementById("next").addEventListener("click", function () {
+        playIndex(current + 1);
+    }, false);
+
+    seekEl.addEventListener("touchstart", function () { seeking = true; }, false);
+    seekEl.addEventListener("change", function () {
+        seeking = false;
+        if (audio.duration && isFinite(audio.duration)) {
+            audio.currentTime = audio.duration * seekEl.value / 1000;
+            log("Déplacement à " + formatTime(audio.currentTime));
+        }
+    }, false);
+
+    audio.addEventListener("timeupdate", function () {
+        timeEl.innerHTML = formatTime(audio.currentTime) + " / " + formatTime(audio.duration);
+        if (!seeking && audio.duration && isFinite(audio.duration)) {
+            seekEl.value = Math.round(1000 * audio.currentTime / audio.duration);
+        }
+    }, false);
+
+    audio.addEventListener("ended", function () {
+        log("Titre terminé, enchaînement");
+        playIndex(current + 1);
+    }, false);
+
+    audio.addEventListener("error", function () {
+        var code = audio.error ? audio.error.code : "?";
+        log("Erreur audio (code " + code + ")", true);
+    }, false);
+
+    var events = ["loadstart", "loadedmetadata", "canplay", "playing", "pause", "waiting", "stalled", "seeked"];
+    var i;
+    for (i = 0; i < events.length; i++) {
+        (function (name) {
+            audio.addEventListener(name, function () {
+                log("audio: " + name);
+                if (name === "playing") {
+                    playBtn.innerHTML = "Pause";
+                } else if (name === "pause") {
+                    playBtn.innerHTML = "Lecture";
+                }
+            }, false);
+        }(events[i]));
+    }
+
+    document.addEventListener("visibilitychange", function () {
+        log("Visibilité : " + (document.hidden ? "masquée" : "visible") + ", audio " + (audio.paused ? "en pause" : "en lecture"));
+    }, false);
+
+    loadTracks();
+}());
+</script>
+</body>
+</html>

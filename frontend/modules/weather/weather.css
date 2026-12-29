@@ -1,0 +1,398 @@
+.weather-page {
+    width: 100%;
+}
+
+.weather-title {
+    position: relative;
+    height: 42px;
+}
+
+.weather-title h1 {
+    margin: 0;
+}
+
+.weather-location {
+    position: absolute;
+    top: 5px;
+    right: 0;
+
+    font-size: 18px;
+    color: #aaaaaa;
+}
+
+/* Météo actuelle */
+
+#weather-current {
+    min-height: 100px;
+    white-space: nowrap;
+}
+
+.current-icon,
+.weather-current-temperatures,
+.current-label {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.weather-current-temperatures {
+    display: -webkit-inline-flex;
+    display: inline-flex;
+    -webkit-box-align: baseline;
+    -webkit-align-items: baseline;
+    align-items: baseline;
+}
+
+.current-temperature {
+    font-size: 52px;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.weather-current-temperature-now {
+    color: #ffffff;
+}
+
+.weather-temperature-min {
+    color: #55aef0;
+}
+
+.weather-temperature-max {
+    color: #f07070;
+}
+
+.current-label {
+    margin-left: 22px;
+
+    font-size: 21px;
+    color: #cccccc;
+}
+
+.current-details {
+    display: -webkit-inline-flex;
+    display: inline-flex;
+    -webkit-box-pack: end;
+    -webkit-justify-content: flex-end;
+    justify-content: flex-end;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+    width: auto;
+    margin-left: auto;
+    vertical-align: middle;
+    color: #b8c6d1;
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.current-detail {
+    display: block;
+    box-sizing: border-box;
+    margin-left: 18px;
+    text-align: center;
+}
+
+.current-air-quality {
+    color: #8fd3ff;
+}
+
+.current-wind {
+    color: #b8d7c2;
+}
+
+.current-detail-icon {
+    margin-right: 6px;
+    font-size: 22px;
+    vertical-align: middle;
+}
+
+.precipitation-chart {
+    width: 100%;
+}
+
+.precipitation-chart:after {
+    display: block;
+    clear: both;
+    content: "";
+}
+
+.precipitation-y-axis {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    float: left;
+    width: 52px;
+    height: 84px;
+    color: #c4d0d8;
+    font-size: 11px;
+    text-align: right;
+}
+
+.precipitation-y-axis span {
+    display: block;
+    -webkit-box-flex: 1;
+    -webkit-flex: 1;
+    flex: 1;
+    padding-right: 7px;
+    line-height: 28px;
+}
+
+.precipitation-plot {
+    position: relative;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-align: end;
+    -webkit-align-items: flex-end;
+    align-items: flex-end;
+    height: 84px;
+    margin-left: 52px;
+    border-bottom: 1px solid #456579;
+    background: #151f26;
+    overflow: hidden;
+    font-size: 0;
+}
+
+.precipitation-guide {
+    position: absolute;
+    right: 0;
+    left: 0;
+    z-index: 1;
+    border-top: 1px dashed rgba(220, 235, 245, 0.65);
+    pointer-events: none;
+}
+
+.precipitation-guide-high {
+    top: 33.333%;
+}
+
+.precipitation-guide-low {
+    top: 66.666%;
+}
+
+.precipitation-bar-wrap {
+    position: relative;
+    -webkit-box-flex: 1;
+    -webkit-flex: 1 1 0;
+    flex: 1 1 0;
+    height: 100%;
+    min-width: 1px;
+}
+
+.precipitation-bar {
+    position: absolute;
+    right: 1px;
+    bottom: 0;
+    left: 1px;
+    min-height: 2px;
+    background: -webkit-linear-gradient(top, #d9f3ff 0%, #5ab7e8 48%, #1266a0 100%);
+    background: linear-gradient(to bottom, #d9f3ff 0%, #5ab7e8 48%, #1266a0 100%);
+}
+
+.precipitation-x-axis {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    margin-left: 52px;
+    color: #c4d0d8;
+    font-size: 11px;
+    line-height: 22px;
+}
+
+.precipitation-hour {
+    display: block;
+    -webkit-box-flex: 1;
+    -webkit-flex: 1;
+    flex: 1;
+    white-space: nowrap;
+}
+
+.weather-precipitation-section h2 {
+    margin-bottom: 5px;
+}
+
+/* Sections */
+
+.weather-section {
+    border-top: 1px solid #444444;
+
+    padding-top: 8px;
+    margin-top: 8px;
+}
+
+.weather-section h2 {
+    margin: 0 0 8px 0;
+
+    font-size: 17px;
+
+    text-transform: uppercase;
+
+    color: #aaaaaa;
+}
+
+/* Sélecteur de jour */
+
+.weather-day-selector {
+    position: relative;
+
+    height: 38px;
+
+    margin-bottom: 6px;
+
+    text-align: center;
+}
+
+#weather-selected-day {
+    display: inline-block;
+
+    line-height: 38px;
+
+    font-size: 19px;
+    font-weight: bold;
+}
+
+#weather-prev-day,
+#weather-next-day {
+    position: absolute;
+
+    top: 0;
+
+    width: 50px;
+    height: 38px;
+
+    border: 0;
+
+    background: #292929;
+    color: #ffffff;
+
+    font-size: 28px;
+
+    -webkit-appearance: none;
+}
+
+#weather-prev-day {
+    left: 0;
+}
+
+#weather-next-day {
+    right: 0;
+}
+
+#weather-prev-day:disabled,
+#weather-next-day:disabled {
+    color: #555555;
+}
+
+/* Heure par heure */
+
+.weather-hourly {
+    width: 100%;
+
+    white-space: nowrap;
+    overflow: hidden;
+
+    font-size: 0;
+}
+
+.hour-item {
+    display: inline-block;
+    vertical-align: top;
+
+    width: 5.88%;
+
+    text-align: center;
+
+    font-size: 14px;
+}
+
+.hour-time {
+    height: 19px;
+
+    font-size: 13px;
+    color: #aaaaaa;
+}
+
+.hour-temp {
+    height: 22px;
+
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.hour-rain {
+    height: 18px;
+
+    font-size: 12px;
+
+    color: #6fbfff;
+}
+
+/* Prévisions 7 jours */
+
+.weather-daily {
+    width: 100%;
+
+    white-space: nowrap;
+
+    font-size: 0;
+}
+
+.day-item {
+    display: inline-block;
+    vertical-align: top;
+
+    box-sizing: border-box;
+
+    width: 14.28%;
+
+    padding: 4px;
+
+    text-align: center;
+
+    font-size: 15px;
+}
+
+.day-name {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.day-temp {
+    font-size: 15px;
+}
+
+.temp-min {
+    color: #999999;
+}
+
+.temp-max {
+    font-weight: bold;
+}
+
+.day-rain {
+    margin-top: 3px;
+
+    font-size: 12px;
+
+    color: #6fbfff;
+}
+
+.current-icon img {
+    width: 52px;
+    height: 52px;
+    vertical-align: middle;
+}
+
+.hour-icon img {
+    width: 26px;
+    height: 26px;
+    vertical-align: middle;
+}
+
+.day-icon img {
+    width: 32px;
+    height: 32px;
+    vertical-align: middle;
+}

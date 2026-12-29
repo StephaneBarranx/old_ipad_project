@@ -1,0 +1,443 @@
+/* Loft Station — Module Agenda Styles */
+
+.calendar-page {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* En-tête de l'agenda */
+.calendar-header {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    -webkit-box-pack: justify;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+    border-bottom: 1px solid #333333;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+}
+
+.calendar-title-section h1 {
+    margin: 0;
+    font-size: 26px;
+}
+
+.calendar-week-range {
+    font-size: 16px;
+    color: #a0aec0;
+    margin-top: 4px;
+}
+
+.calendar-warnings {
+    margin-top: 8px;
+    color: #f6ad55;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* Boutons de navigation */
+.calendar-navigation {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+}
+
+.calendar-nav-btn {
+    background: #2a2a2a;
+    color: #ffffff;
+    border: 1px solid #444444;
+    border-radius: 4px;
+    padding: 8px 16px;
+    font-size: 15px;
+    font-weight: bold;
+    margin-left: 8px;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.calendar-nav-btn:active {
+    background: #444444;
+}
+
+.calendar-nav-btn:focus {
+    outline: none;
+}
+
+/* Conteneur principal */
+.calendar-container {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    width: 100%;
+    align-items: flex-start;
+}
+
+/* Barre latérale (Filtres d'agendas) */
+.calendar-sidebar {
+    width: 180px;
+    background: #1a1a1a;
+    border: 1px solid #333333;
+    border-radius: 6px;
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+.calendar-sidebar h2 {
+    margin: 0 0 10px 0;
+    font-size: 16px;
+    text-transform: uppercase;
+    color: #a0aec0;
+    border-bottom: 1px solid #333333;
+    padding-bottom: 6px;
+}
+
+.calendar-filter-list .filter-item {
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.calendar-filter-list label {
+    display: block;
+    cursor: pointer;
+    color: #e2e8f0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.calendar-filter-list input[type="checkbox"] {
+    margin-right: 6px;
+    vertical-align: middle;
+    width: 16px;
+    height: 16px;
+}
+
+/* Grille de la semaine (7 colonnes) */
+.calendar-week-grid {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    -webkit-box-flex: 1;
+    -webkit-flex: 1;
+    flex: 1;
+    margin-left: 15px;
+    box-sizing: border-box;
+}
+
+/* Colonnes des jours */
+.calendar-day-column {
+    -webkit-box-flex: 1;
+    -webkit-flex: 1;
+    flex: 1;
+    background: #181818;
+    border: 1px solid #2d2d2d;
+    border-radius: 6px;
+    margin: 0 3px;
+    box-sizing: border-box;
+    min-height: 480px;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+}
+
+/* Surlignage de la journée courante "Aujourd'hui" */
+.calendar-day-column.today {
+    background: #202020;
+    border: 1px solid #4299e1;
+    box-shadow: 0 0 8px rgba(66, 153, 225, 0.3);
+}
+
+/* En-tête de colonne */
+.calendar-day-header {
+    padding: 8px 4px;
+    text-align: center;
+    border-bottom: 1px solid #2d2d2d;
+    background: #222222;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+}
+
+.calendar-day-header .day-num {
+    display: block;
+    font-size: 22px;
+    font-weight: bold;
+    color: #ffffff;
+    line-height: 1;
+}
+
+.calendar-day-header .day-name {
+    display: block;
+    font-size: 12px;
+    color: #a0aec0;
+    text-transform: uppercase;
+    margin-top: 4px;
+}
+
+/* Style de l'en-tête "Aujourd'hui" */
+.calendar-day-column.today .calendar-day-header {
+    background: #3182ce;
+}
+
+.calendar-day-column.today .calendar-day-header .day-num {
+    color: #ffffff;
+}
+
+.calendar-day-column.today .calendar-day-header .day-name {
+    color: #ebf8ff;
+}
+
+/* Liste des événements par jour */
+.calendar-day-events {
+    padding: 6px;
+    -webkit-box-flex: 1;
+    -webkit-flex: 1;
+    flex: 1;
+    overflow-y: auto;
+    max-height: 420px;
+}
+
+/* Cartes d'événements */
+.calendar-event-item {
+    background: #252525;
+    border-radius: 4px;
+    padding: 6px 8px;
+    margin-bottom: 6px;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+.calendar-event-item:active {
+    background: #3a3a3a;
+}
+
+.calendar-event-item .event-time {
+    font-size: 11px;
+    font-weight: bold;
+    color: #a0aec0;
+    margin-bottom: 2px;
+}
+
+.calendar-event-item .event-summary {
+    font-size: 13px;
+    font-weight: bold;
+    color: #ffffff;
+    line-height: 1.3;
+    word-wrap: break-word;
+}
+
+.calendar-event-item .event-location {
+    font-size: 11px;
+    color: #a0aec0;
+    margin-top: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Aucun événement */
+.no-events {
+    font-size: 12px;
+    color: #4a5568;
+    text-align: center;
+    padding: 20px 0;
+    font-style: italic;
+}
+
+/* États de chargement et d'erreur de grille */
+.loading-grid, .error-grid, .loading-small {
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+    color: #a0aec0;
+    font-size: 14px;
+}
+
+.loading-grid {
+    padding: 100px 20px;
+    background: #181818;
+    border-radius: 6px;
+    border: 1px solid #2d2d2d;
+}
+
+.error-grid {
+    padding: 60px 20px;
+    background: #2d1f1f;
+    border-radius: 6px;
+    border: 1px solid #742a2a;
+}
+
+.error-grid h3 {
+    color: #feb2b2;
+    margin: 0 0 10px 0;
+    font-size: 18px;
+}
+
+.error-grid p {
+    font-size: 13px;
+    margin-bottom: 15px;
+    color: #fc8181;
+}
+
+.loading-small {
+    padding: 10px 0;
+    font-style: italic;
+}
+
+/* Fenêtre de détails, placée au-dessus de la grille */
+.calendar-event-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+}
+
+.calendar-event-modal.is-open {
+    display: block;
+}
+
+.calendar-event-modal-backdrop {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: rgba(0, 0, 0, 0.72);
+}
+
+.calendar-event-dialog {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 520px;
+    max-width: 86%;
+    max-height: 78%;
+    box-sizing: border-box;
+    padding: 26px 30px 24px 30px;
+    overflow-y: auto;
+    background: #242424;
+    border: 1px solid #555555;
+    border-radius: 8px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.65);
+    -webkit-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);
+}
+
+.calendar-event-modal-close {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    width: 42px;
+    height: 42px;
+    border: 0;
+    background: transparent;
+    color: #ffffff;
+    font-size: 32px;
+    line-height: 36px;
+    text-align: center;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.calendar-event-modal-close:active {
+    color: #9ed4ff;
+}
+
+.event-modal-calendar {
+    margin-right: 38px;
+    padding-left: 10px;
+    color: #a0aec0;
+    font-size: 14px;
+}
+
+.calendar-event-dialog h2 {
+    margin: 12px 38px 20px 0;
+    color: #ffffff;
+    font-size: 25px;
+    line-height: 1.2;
+}
+
+.event-modal-row {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    margin-top: 13px;
+    color: #e2e8f0;
+    font-size: 16px;
+    line-height: 1.45;
+}
+
+.event-modal-row strong {
+    -webkit-box-flex: 0;
+    -webkit-flex: 0 0 115px;
+    flex: 0 0 115px;
+    color: #a0aec0;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+.event-modal-row span {
+    min-width: 0;
+    word-wrap: break-word;
+}
+
+.event-modal-description span,
+.event-modal-attendees span {
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.event-modal-link {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 10px 14px;
+    border: 1px solid #4299e1;
+    border-radius: 4px;
+    color: #90cdf4;
+    font-size: 15px;
+    text-decoration: none;
+}
+
+@media only screen and (max-width: 700px) {
+    .calendar-event-dialog {
+        width: 90%;
+        max-width: 90%;
+        padding: 24px 20px 20px 20px;
+    }
+
+    .event-modal-row {
+        display: block;
+    }
+
+    .event-modal-row strong {
+        display: block;
+        margin-bottom: 3px;
+    }
+}

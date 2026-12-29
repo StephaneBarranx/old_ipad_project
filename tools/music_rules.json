@@ -1,0 +1,37 @@
+{
+    "_comment": "Règles de consolidation Loft Music. Les clés d'alias sont comparées après normalisation (minuscules, sans accents ni ponctuation, sans 'The').",
+    "collections": [
+        "Steph"
+    ],
+    "playlist_roots": [
+        "playlists"
+    ],
+    "artist_aliases": {
+        "Herbalizer": "The Herbaliser",
+        "Herbaliser": "The Herbaliser",
+        "Red Hot Chilli Peppers": "Red Hot Chili Peppers",
+        "Steevy Wonder": "Stevie Wonder",
+        "REM": "R.E.M.",
+        "Trail of Dead": "...And You Will Know Us by the Trail of Dead",
+        "jeff.buckley": "Jeff Buckley",
+        "Quantic Soul Orchestra": "The Quantic Soul Orchestra",
+        "Cypress Hill (6)": "Cypress Hill",
+        "John Lennon (2)": "John Lennon",
+        "The Verve. Album's": "The Verve",
+        "Patrick Watson discography": "Patrick Watson",
+        "Taj Mahal & Ry Corder": "Taj Mahal & Ry Cooder",
+        "Tne jb's": "The J.B.'s",
+        "Radiohaead": "Radiohead",
+        "Radiohaead - OK Computer": "Radiohead",
+        "Radiohead - OK Computer": "Radiohead",
+        "steevie wonder": "Stevie Wonder",
+        "Yann Thiersen": "Yann Tiersen",
+        "Jimi Hnedrix": "Jimi Hendrix"
+    },
+    "album_aliases": {},
+    "artist_display": {
+        "eels": "Eels",
+        "Verve": "The Verve",
+        "R.E.M.": "R.E.M."
+    }
+}

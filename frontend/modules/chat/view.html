@@ -1,0 +1,44 @@
+<div class="chat-page">
+	<div class="chat-toolbar">
+		<div>
+			<h1>Chat IA</h1>
+			<div id="chat-status" class="chat-status">Chargement des modèles...</div>
+		</div>
+		<div class="chat-toolbar-actions">
+			<button id="chat-new-conversation" class="chat-new-button" type="button">Nouvelle discussion</button>
+			<label class="chat-model-label" for="chat-model">Modèle
+				<select id="chat-model"></select>
+			</label>
+		</div>
+	</div>
+
+	<form id="chat-form" class="chat-form">
+		<div class="chat-input-wrap">
+			<textarea id="chat-input" rows="2" placeholder="Écrivez votre message..." autocomplete="off"></textarea>
+			<button id="chat-clear" class="chat-clear-button" type="button" aria-label="Vider le message">×</button>
+		</div>
+		<button id="chat-send" type="submit">Envoyer</button>
+	</form>
+
+	<div id="chat-messages" class="chat-messages">
+		<div class="chat-empty">Posez votre première question.</div>
+	</div>
+
+	<div id="chat-file-mail" class="chat-file-mail is-hidden">
+		<label for="chat-mail-recipient">Envoyer le fichier par mail</label>
+		<div class="chat-mail-row">
+			<input id="chat-mail-recipient" type="email" value="stephane.barranx@gmail.com">
+			<button id="chat-mail-send" type="button">Envoyer</button>
+		</div>
+		<div id="chat-mail-status" class="chat-mail-status"></div>
+	</div>
+
+	<div id="chat-pdf-modal" class="chat-pdf-modal" aria-hidden="true">
+		<div class="chat-pdf-backdrop"></div>
+		<div class="chat-pdf-dialog" role="dialog" aria-modal="true" aria-labelledby="chat-pdf-title">
+			<button id="chat-pdf-close" class="chat-pdf-close" type="button" aria-label="Fermer">×</button>
+			<h2 id="chat-pdf-title">Aperçu PDF</h2>
+			<iframe id="chat-pdf-frame" title="Aperçu du PDF"></iframe>
+		</div>
+	</div>
+</div>

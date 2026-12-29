@@ -1,0 +1,31 @@
+.camera-page { width: 100%; height: 100%; box-sizing: border-box; }
+.camera-header { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-box-pack: justify; -webkit-justify-content: space-between; justify-content: space-between; -webkit-box-align: center; -webkit-align-items: center; align-items: center; border-bottom: 1px solid #333; padding-bottom: 10px; }
+.camera-header h1 { margin: 0; }
+#camera-status { color: #9cc7df; }
+.camera-header button { margin-left: auto; padding: 7px 12px; border: 1px solid #4299e1; background: #28638f; color: #fff; }
+.camera-layout { display: -webkit-box; display: -webkit-flex; display: flex; height: calc(100% - 48px); margin-top: 12px; }
+.camera-sidebar { width: 35%; padding: 10px; box-sizing: border-box; overflow-y: auto; background: #191919; border: 1px solid #333; }
+.camera-sidebar h2 { margin: 0 0 10px; font-size: 17px; }
+.camera-main { width: 65%; min-width: 0; margin-left: 12px; overflow-y: auto; position: relative; }
+.camera-main-header { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-box-pack: justify; -webkit-justify-content: space-between; justify-content: space-between; -webkit-box-align: center; -webkit-align-items: center; align-items: center; margin-bottom: 5px; }
+.camera-main-header button { padding: 7px 12px; border: 1px solid #4299e1; background: #28638f; color: #fff; }
+.camera-live-title { color: #a0aec0; margin-bottom: 5px; }
+.camera-live { display: block; width: 100%; max-height: 45vh; object-fit: contain; background: #000; }
+.camera-archive-player { margin-top: 12px; min-height: 100px; color: #9aa9b3; }
+.camera-archive-player.is-hidden, .camera-live.is-hidden, .camera-loading.is-hidden { display: none; }
+.camera-loading { padding: 30px; color: #90cdf4; text-align: center; }
+.camera-video-error { padding: 20px; color: #fc8181; text-align: center; }
+.camera-loading span { display: inline-block; width: 7px; height: 7px; margin-left: 5px; border-radius: 50%; background: #90cdf4; animation: camera-pulse 1.2s infinite; }
+.camera-loading span:nth-child(2) { animation-delay: .2s; }
+.camera-loading span:nth-child(3) { animation-delay: .4s; }
+@keyframes camera-pulse { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
+.camera-filters { margin-bottom: 10px; color: #cbd5e0; font-size: 13px; }
+.camera-filters label { display: block; margin-bottom: 5px; }
+.camera-video { width: 100%; max-height: 48vh; background: #000; }
+.camera-day { margin-bottom: 14px; }
+.camera-day h3 { margin: 0 0 6px; color: #90cdf4; font-size: 14px; }
+.camera-period { margin: 7px 0; }
+.camera-period strong { display: block; color: #a0aec0; font-size: 12px; }
+.camera-video-button { display: block; width: 100%; margin-top: 3px; padding: 5px; overflow: hidden; border: 1px solid #444; background: #252525; color: #fff; text-align: left; white-space: nowrap; text-overflow: ellipsis; font-size: 11px; }
+.camera-no-video { color: #777; font-size: 12px; }
+@media only screen and (max-width: 700px) { .camera-layout { display: block; height: auto; } .camera-sidebar, .camera-main { width: 100%; } .camera-sidebar { max-height: 220px; } .camera-main { margin: 12px 0 0; } }
