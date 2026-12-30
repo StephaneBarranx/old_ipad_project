@@ -193,12 +193,118 @@
         });
     }
 
+
+    // --- Reconnaissance des visages Synology Photos ---
+
+    var FACES_URL = "backend/api/faces.php";
+    var facesTimer = null;
+    var facesState = null;
+    var facesBusy = false;
+
+    var facesLabels = {
+        running: { text: "Visages : en cours", action: "Arrêter" },
+        idle: { text: "Visages : actifs", action: "Arrêter" },
+        stopped: { text: "Visages : arrêtés", action: "Relancer" },
+        restarting: { text: "Redémarrage de Photos…", action: "" },
+        missing: { text: "Visages : introuvable", action: "" },
+        error: { text: "Visages : indisponible", action: "" }
+    };
+
+    function renderFaces(state, message) {
+        var button = document.getElementById("home-faces");
+        var label = facesLabels[state] || facesLabels.error;
+        var html;
+
+        if (!button) {
+            return;
+        }
+
+        facesState = state;
+        html = '<span class="home-faces-dot"></span>' + LoftUtils.escapeHtml(label.text);
+        if (label.action && !facesBusy) {
+            html += " · " + LoftUtils.escapeHtml(label.action);
+        }
+        if (message) {
+            html += " (" + LoftUtils.escapeHtml(message) + ")";
+        }
+
+        button.className = "home-faces is-" + (facesLabels[state] ? state : "error");
+        button.innerHTML = html;
+        button.disabled = facesBusy || state === "restarting";
+    }
+
+    function scheduleFaces(delay) {
+        if (facesTimer) {
+            global.clearTimeout(facesTimer);
+        }
+        facesTimer = global.setTimeout(function () {
+            facesTimer = null;
+            if (document.getElementById("home-faces")) {
+                loadFacesStatus();
+            }
+        }, delay);
+    }
+
+    function handleFacesResponse(response) {
+        var data = response && response.data ? response.data : null;
+        var state = data && data.state ? data.state : "error";
+        var failed = !response || !response.success || (data && data.lastError);
+
+        if (failed && global.console && console.log) {
+            console.log("Visages :", response && response.error ? response.error.message : (data ? data.lastError : ""));
+        }
+
+        renderFaces(state, failed && state !== "error" ? "erreur" : null);
+        scheduleFaces(state === "restarting" ? 5000 : 30000);
+    }
+
+    function loadFacesStatus() {
+        LoftApi.get(FACES_URL + "?_=" + new Date().getTime(), handleFacesResponse);
+    }
+
+    function toggleFaces() {
+        var action;
+
+        if (facesBusy) {
+            return;
+        }
+
+        if (facesState === "running" || facesState === "idle") {
+            action = "stop";
+        } else if (facesState === "stopped") {
+            action = "start";
+        } else {
+            loadFacesStatus();
+            return;
+        }
+
+        facesBusy = true;
+        renderFaces(facesState);
+        LoftApi.post(FACES_URL + "?action=" + action, {}, function (response) {
+            facesBusy = false;
+            handleFacesResponse(response);
+        });
+    }
+
+    function initFaces() {
+        var button = document.getElementById("home-faces");
+
+        if (!button) {
+            return;
+        }
+
+        facesBusy = false;
+        button.onclick = toggleFaces;
+        loadFacesStatus();
+    }
+
     function init() {
         var today = new Date();
         var date = formatDate(today);
         var dayAfterTomorrow = formatDate(addDays(today, 2));
 
         loadSongOfTheDay();
+        initFaces();
 
         LoftApi.get("backend/api/weather.php", function (response) {
             if (response.success) {
