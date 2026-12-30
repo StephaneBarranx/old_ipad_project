@@ -1514,3 +1514,42 @@ La seconde est une tâche planifiée chaque nuit :
 Les dépendances Python, notamment mutagen, sont installées dans
 `.venv` sur le NAS. Les commandes ci-dessus sont à configurer dans DSM ; le
 déploiement Windows du frontend ne lance ni le service ni l’indexeur.
+
+---
+
+# 40. Reconnaissance des visages Synology Photos
+
+La reconnaissance des visages de Synology Photos
+(`synofoto-face-extraction`) consomme trop de ressources sur le NAS. Un
+bouton dans l’en-tête du panneau « Photo du jour » de l’accueil permet de
+l’arrêter ou de la relancer à la main.
+
+```text
+iPad → backend/api/faces.php (http) → tools/faces_service.py (root, 127.0.0.1:8768)
+```
+
+Le service reprend les deux tâches DSM existantes :
+
+* arrêter : `chmod a-x` sur l’exécutable, puis `kill -9` de ses processus ;
+* relancer : `chmod a+x`, puis `synopkg restart SynologyPhotos` (environ une
+  minute, le bouton affiche « Redémarrage de Photos… »).
+
+États affichés : en cours (orange), actifs mais au repos (vert), arrêtés
+(bleu), indisponible (rouge, service injoignable).
+
+Ces commandes demandent root, alors que PHP tourne sous `http`. Le service
+tourne donc sous root, n’écoute que sur 127.0.0.1 et n’accepte que trois
+actions fixes (`GET /status`, `POST /stop`, `POST /start`) : la requête ne
+transmet ni commande, ni chemin, ni argument.
+
+Le script est exécuté par root : il reste dans `/volume1/web/ipad/tools/`,
+où seuls les administrateurs peuvent écrire. Rien dans `/volume1/loftstation`.
+
+Tâche DSM à créer (Tâche déclenchée, événement Démarrage, utilisateur root) :
+
+```bash
+python3 /volume1/web/ipad/tools/faces_service.py >> /var/log/loft-faces-service.log 2>&1 &
+```
+
+Les tâches programmées d’arrêt et de démarrage existantes peuvent rester :
+le bouton et les tâches agissent sur le même exécutable.

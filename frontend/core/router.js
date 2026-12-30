@@ -75,7 +75,7 @@
 
         xhr.open(
             "GET",
-            "frontend/modules/" + viewName + "/view.html?v=20260905-3",
+            "frontend/modules/" + viewName + "/view.html?v=20261230-1",
             true
         );
 
